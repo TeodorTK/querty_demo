@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart3, Keyboard, RotateCcw, Settings as SettingsIcon } from 'lucide-react';
 import { TypingEngine } from './engine/TypingEngine';
 import { LANGUAGES, makeWordSource, nextLanguage } from './engine/languages';
@@ -11,10 +11,12 @@ import { LiveStats } from './components/LiveStats';
 import { VirtualKeyboard } from './components/VirtualKeyboard';
 import { ConfigBar } from './components/ConfigBar';
 import { CommandPalette, type Command } from './components/CommandPalette';
-import { Results, type FinishedTest } from './components/Results';
-import { History } from './components/History';
+import type { FinishedTest } from './components/Results';
 import { SettingsPage } from './components/SettingsPage';
 import { useTypingInput } from './components/useTypingInput';
+
+const Results = lazy(() => import('./components/Results').then((m) => ({ default: m.Results })));
+const History = lazy(() => import('./components/History').then((m) => ({ default: m.History })));
 
 type Page = 'test' | 'history' | 'settings';
 
@@ -41,6 +43,15 @@ export default function App() {
   const [finished, setFinished] = useState<FinishedTest | null>(null);
 
   useEffect(() => applyTheme(s.theme), [s.theme]);
+
+  // Graficele (recharts) nu sunt necesare la primul test. Le încărcăm după ce pagina e gata.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void import('./components/Results');
+      void import('./components/History');
+    }, 1500);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const layoutId = layoutFor(s.language, s.roLayout);
   const limit = s.mode === 'time' ? s.timeLimit : s.wordLimit;
@@ -271,11 +282,17 @@ export default function App() {
                 </>
               )}
               {finished && (
-                <Results result={finished} theme={s.theme} onRestart={restart} onRepeat={repeat} onPracticeWeak={practiceWeak} />
+                <Suspense fallback={<p className="text-sub text-sm">se încarcă rezultatul…</p>}>
+                  <Results result={finished} theme={s.theme} onRestart={restart} onRepeat={repeat} onPracticeWeak={practiceWeak} />
+                </Suspense>
               )}
             </>
           )}
-          {page === 'history' && <History theme={s.theme} />}
+          {page === 'history' && (
+            <Suspense fallback={<p className="text-sub text-sm">se încarcă istoricul…</p>}>
+              <History theme={s.theme} />
+            </Suspense>
+          )}
           {page === 'settings' && <SettingsPage s={s} />}
         </div>
       </main>

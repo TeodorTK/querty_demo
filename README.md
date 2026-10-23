@@ -1,9 +1,3 @@
-
-
-cd /Users/teodork/Desktop/querty_app && node node_modules/vite/bin/vite.js
-
-
-
 # Tastează
 
 Aplicație desktop de tastare rapidă (touch typing), inspirată de Monkeytype, cu accent pe limba română
@@ -146,6 +140,34 @@ Engleza folosește mereu US QWERTY.
 - **Taste problematice** — cele mai greșite (cu tasta tastată în loc) și cele mai lente (latență medie până la apăsarea corectă, pauzele > 3 s plafonate).
 - Butonul „exersează literele slabe” generează un test doar din cuvinte care conțin acele litere.
 - **Mod strict:** greșeala rămâne vizibilă (roșu) și orice altă tastă, inclusiv Space, e blocată până apeși Backspace.
+
+## Demo pe VPS
+
+Interfața este statică: pe server nu rulează Node și nu se deschide un port nou.
+Fișierele stau în `/var/www/quertydemo`, iar nginx răspunde doar pentru `quertydemo.duckdns.org`.
+Celelalte site-uri de pe același VPS nu sunt modificate.
+
+Build local:
+
+```bash
+npm run build:web
+```
+
+Prima publicare (după ce domeniul DuckDNS arată spre VPS):
+
+```bash
+chmod +x deploy/publish.sh deploy/setup-vps.sh
+./deploy/publish.sh --setup
+```
+
+Actualizările următoare copiază doar `dist/`:
+
+```bash
+./deploy/publish.sh
+```
+
+Dacă nu te conectezi ca `root`, rulează `DEPLOY_HOST=utilizator@46.225.226.107 ./deploy/publish.sh --setup`.
+HTTPS, după ce site-ul răspunde pe HTTP: `sudo certbot --nginx -d quertydemo.duckdns.org` (doar acest domeniu).
 
 ## Limite cunoscute
 
