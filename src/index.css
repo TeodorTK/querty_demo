@@ -1,0 +1,274 @@
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #313131;
+  --sub-alt: #2b2b2b;
+  --sub: #616161;
+  --main: #f66e0d;
+  --text: #f5e6c8;
+  --error: #e72d2d;
+  --error-extra: #7e2a33;
+  --caret: #f66e0d;
+  /* valori implicite (suprascrise de applyTheme) */
+  --bg-rgb: 49 49 49;
+  --sub-alt-rgb: 43 43 43;
+  --sub-rgb: 97 97 97;
+  --main-rgb: 246 110 13;
+  --text-rgb: 245 230 200;
+  --error-rgb: 231 45 45;
+  --error-extra-rgb: 126 42 51;
+
+  /* culori degete (tastatură virtuală) */
+  --f-lp: #e06c75;
+  --f-lr: #d19a66;
+  --f-lm: #e5c07b;
+  --f-li: #98c379;
+  --f-th: #7f8796;
+  --f-ri: #56b6c2;
+  --f-rm: #61afef;
+  --f-rr: #c678dd;
+  --f-rp: #be5046;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--main);
+  color: var(--bg);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- zona de text */
+
+.tw-host {
+  --tw-font: 1.75rem;
+}
+.tw-host[data-size='sm'] {
+  --tw-font: 1.3rem;
+}
+.tw-host[data-size='lg'] {
+  --tw-font: 2.1rem;
+}
+.tw-host[data-size='xl'] {
+  --tw-font: 2.5rem;
+}
+
+.tw-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.tw-words {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--tw-font);
+  line-height: 1.65;
+  color: var(--sub);
+  transition: transform 120ms ease-out;
+  will-change: transform;
+}
+
+.tw-word {
+  position: relative;
+  margin: 0 1ch 0.25em 0;
+  white-space: pre;
+}
+
+/* litere: viitoare (estompat) / corecte / greșite / în plus */
+.tw-word > span.c {
+  color: var(--text);
+}
+.tw-word > span.x {
+  color: var(--error);
+}
+.tw-word > span.e {
+  color: var(--error-extra);
+}
+
+/* cuvânt confirmat cu greșeli: subliniat */
+.tw-word.err::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.12em;
+  height: 2px;
+  background: var(--error);
+  border-radius: 1px;
+}
+
+/* cursor */
+.tw-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 2px;
+  height: 1.4em;
+  will-change: transform;
+}
+.tw-caret.smooth {
+  transition: transform 85ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.tw-caret[data-style='line'] {
+  background: var(--caret);
+  border-radius: 1px;
+}
+.tw-caret[data-style='block'] {
+  background: color-mix(in srgb, var(--caret) 45%, transparent);
+  border-radius: 2px;
+}
+.tw-caret[data-style='underline'] {
+  background: linear-gradient(var(--caret), var(--caret)) bottom / 100% 3px no-repeat;
+}
+.tw-caret.idle {
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ mod „focus” la tastare */
+
+html[data-typing='1'] .fade-on-type {
+  opacity: 0;
+  pointer-events: none;
+}
+.fade-on-type {
+  transition: opacity 180ms ease;
+}
+
+/* ----------------------------------------------------------- tastatură virtuală */
+
+.vk {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  --u: 46px;
+}
+.vk-row {
+  display: flex;
+  gap: 5px;
+}
+.vk-key {
+  position: relative;
+  height: var(--u);
+  border-radius: 7px;
+  background: var(--sub-alt);
+  color: var(--sub);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
+  box-sizing: border-box;
+  transition: background 90ms, color 90ms, border-color 90ms, transform 60ms;
+  flex: none;
+}
+.vk-key .sh {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+.vk-key .ag {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  font-size: 0.65rem;
+  color: var(--main);
+  opacity: 0.9;
+}
+.vk-key.mapped {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--main) 55%, transparent);
+  color: var(--main);
+}
+/* culoarea degetului, ca bordură discretă */
+.vk-key[data-finger='lp'] { border-color: color-mix(in srgb, var(--f-lp) 35%, transparent); }
+.vk-key[data-finger='lr'] { border-color: color-mix(in srgb, var(--f-lr) 35%, transparent); }
+.vk-key[data-finger='lm'] { border-color: color-mix(in srgb, var(--f-lm) 35%, transparent); }
+.vk-key[data-finger='li'] { border-color: color-mix(in srgb, var(--f-li) 35%, transparent); }
+.vk-key[data-finger='th'] { border-color: color-mix(in srgb, var(--f-th) 35%, transparent); }
+.vk-key[data-finger='ri'] { border-color: color-mix(in srgb, var(--f-ri) 35%, transparent); }
+.vk-key[data-finger='rm'] { border-color: color-mix(in srgb, var(--f-rm) 35%, transparent); }
+.vk-key[data-finger='rr'] { border-color: color-mix(in srgb, var(--f-rr) 35%, transparent); }
+.vk-key[data-finger='rp'] { border-color: color-mix(in srgb, var(--f-rp) 35%, transparent); }
+
+.vk-key.next {
+  color: var(--bg);
+  font-weight: 700;
+  transform: translateY(1px);
+}
+.vk-key.next[data-finger='lp'], .vk-key.next-shift[data-finger='lp'] { background: var(--f-lp); border-color: var(--f-lp); }
+.vk-key.next[data-finger='lr'], .vk-key.next-shift[data-finger='lr'] { background: var(--f-lr); border-color: var(--f-lr); }
+.vk-key.next[data-finger='lm'], .vk-key.next-shift[data-finger='lm'] { background: var(--f-lm); border-color: var(--f-lm); }
+.vk-key.next[data-finger='li'], .vk-key.next-shift[data-finger='li'] { background: var(--f-li); border-color: var(--f-li); }
+.vk-key.next[data-finger='th'], .vk-key.next-shift[data-finger='th'] { background: var(--f-th); border-color: var(--f-th); }
+.vk-key.next[data-finger='ri'], .vk-key.next-shift[data-finger='ri'] { background: var(--f-ri); border-color: var(--f-ri); }
+.vk-key.next[data-finger='rm'], .vk-key.next-shift[data-finger='rm'] { background: var(--f-rm); border-color: var(--f-rm); }
+.vk-key.next[data-finger='rr'], .vk-key.next-shift[data-finger='rr'] { background: var(--f-rr); border-color: var(--f-rr); }
+.vk-key.next[data-finger='rp'], .vk-key.next-shift[data-finger='rp'] { background: var(--f-rp); border-color: var(--f-rp); }
+.vk-key.next-shift {
+  color: var(--bg);
+  font-weight: 700;
+}
+.vk-key.next-warn {
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--bg);
+  font-weight: 700;
+}
+.vk-key.pressed:not(.next):not(.next-shift):not(.next-warn) {
+  background: color-mix(in srgb, var(--text) 22%, var(--sub-alt));
+  color: var(--text);
+}
+
+.finger-dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  vertical-align: baseline;
+  margin-right: 0.5em;
+}
+
+/* ------------------------------------------------------------------ scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sub) transparent;
+}
