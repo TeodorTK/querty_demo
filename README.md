@@ -143,9 +143,10 @@ Engleza folosește mereu US QWERTY.
 
 ## Demo pe VPS
 
-Interfața este statică: pe server nu rulează Node și nu se deschide un port nou.
-Fișierele stau în `/var/www/quertydemo`, iar nginx răspunde doar pentru `quertydemo.duckdns.org`.
-Celelalte site-uri de pe același VPS nu sunt modificate.
+Pe `46.225.226.107` porturile 80/443 sunt deja ale **Caddy în Docker** (proiectul COC).
+Demo-ul urmează același model ca `portaljudeteandemo`: fișiere în `/opt/quertydemo`,
+un bloc nou în `/opt/COC_statistic/Caddyfile`, fără nginx și fără Node pe server.
+HTTPS îl emite Caddy automat — **nu** rula `certbot` pe Mac.
 
 Build local:
 
@@ -153,21 +154,20 @@ Build local:
 npm run build:web
 ```
 
-Prima publicare (după ce domeniul DuckDNS arată spre VPS):
+Prima publicare (DuckDNS `quertydemo` → VPS):
 
 ```bash
 chmod +x deploy/publish.sh deploy/setup-vps.sh
 ./deploy/publish.sh --setup
 ```
 
-Actualizările următoare copiază doar `dist/`:
+Actualizări:
 
 ```bash
 ./deploy/publish.sh
 ```
 
-Dacă nu te conectezi ca `root`, rulează `DEPLOY_HOST=utilizator@46.225.226.107 ./deploy/publish.sh --setup`.
-HTTPS, după ce site-ul răspunde pe HTTP: `sudo certbot --nginx -d quertydemo.duckdns.org` (doar acest domeniu).
+Dacă nu te conectezi ca `root`: `DEPLOY_HOST=utilizator@46.225.226.107 ./deploy/publish.sh --setup`.
 
 ## Limite cunoscute
 
